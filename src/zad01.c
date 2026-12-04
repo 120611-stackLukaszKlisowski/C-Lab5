@@ -1,26 +1,22 @@
 #include <assert.h>
 #include <stdio.h>
 
-struct Book {
-    char title[64];
-    int pages;
-    float price;
+struct Operation {
+    float left;
+    float right;
+    char operator;
 };
 
-int main(void)
-{
-    struct Book book = {
-        .title = "Programowanie w C",
-        .pages = 320,
-        .price = 49.5f
-    };
+int main(void) {
+    struct Operation op = {15.5f, 4.25f, '-'};
 
-    assert(book.pages == 320);
-    assert(book.price == 49.5f);
+    printf("left: %.4f\n", op.left);
+    printf("right: %.4f\n", op.right);
+    printf("operator: %c\n", op.operator);
 
-    printf("title: %s\n", book.title);
-    printf("pages: %d\n", book.pages);
-    printf("price: %.2f\n", book.price);
+    assert(op.left == 15.5f);
+    assert(op.right == 4.25f);
+    assert(op.operator == '-');
 
     return 0;
 }

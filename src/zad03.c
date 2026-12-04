@@ -10,27 +10,26 @@ typedef struct {
     Point second;
 } Rectangle;
 
-int main(void)
-{
-    Rectangle rectangle;
+typedef struct Expression {
+    char operator;
+    struct Expression *left;
+    struct Expression *right;
+} Expression;
 
-    rectangle.first.x = 1.0f;
-    rectangle.first.y = 2.0f;
-    rectangle.second.x = 5.0f;
-    rectangle.second.y = 7.0f;
+int main(void) {
+    Rectangle rectangle = {{0.0f, 0.0f}, {4.0f, 3.0f}};
 
-    printf("first: (%.2f, %.2f)\n",
-           rectangle.first.x, rectangle.first.y);
+    Expression n2 = {'2', NULL, NULL};
+    Expression n0 = {'0', NULL, NULL};
+    Expression n4 = {'4', NULL, NULL};
+    Expression n3 = {'3', NULL, NULL};
 
-    printf("second: (%.2f, %.2f)\n",
-           rectangle.second.x, rectangle.second.y);
+    Expression left_expr = {'+', &n2, &n0};
+    Expression right_expr = {'+', &n4, &n3};
+    Expression root = {'*', &left_expr, &right_expr};
 
-    float width = rectangle.second.x - rectangle.first.x;
-    float height = rectangle.second.y - rectangle.first.y;
-
-    printf("width: %.2f\n", width);
-    printf("height: %.2f\n", height);
-    printf("area: %.2f\n", width * height);
+    printf("rectangle first.x: %.2f\n", rectangle.first.x);
+    printf("root operator: %c\n", root.operator);
 
     return 0;
 }
